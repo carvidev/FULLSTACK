@@ -58,7 +58,16 @@ buscará la clave en la frase. Si la frase contiene la clave, debe imprimir la p
 una leyenda que indique que no está. */
 
 function ejercicio4() {
-    
+    let frase = prompt("Introduce una frase:");
+    let clave = prompt("Introduce una clave:");
+
+    let posicion = frase.indexOf(clave);
+
+    if (posicion != -1) {
+        solu.textContent = "La clave se encuentra en la posición: " + posicion;
+    } else {
+        solu.textContent = "La clave no se encuentra en la frase.";
+    }
 }
 
 /* 5. Escribe un programa en Javascript que solicite una cadena por teclado y luego debe imprimir:
@@ -69,7 +78,50 @@ function ejercicio4() {
     e) Cantidad de vocales almacenadas. */
 
 function ejercicio5() {
-    
+    let cadena = prompt("Introduce una cadena:");
+
+    // a) Primera mitad de los caracteres
+    let mitad = cadena.substring(0, cadena.length / 2);
+    solu.innerHTML = "Primera mitad: " + mitad + "<br>";
+
+    // b) Último carácter
+    let ultimo = cadena.charAt(cadena.length - 1);
+    solu.innerHTML += "Último carácter: " + ultimo + "<br>";
+
+    // c) Cadena en forma inversa
+    let inversa = "";
+
+    for (let i = cadena.length - 1; i >= 0; i--) {
+        inversa += cadena.charAt(i);
+    }
+
+    solu.innerHTML += "Cadena inversa: " + inversa + "<br>";
+
+    // d) Cada carácter separado por un guión
+    let guiones = "";
+
+    for (let i = 0; i < cadena.length; i++) {
+        guiones += cadena.charAt(i);
+
+        if (i < cadena.length - 1) {
+            guiones += "-";
+        }
+    }
+
+    solu.innerHTML += "Caracteres separados: " + guiones + "<br>";
+
+    // e) Cantidad de vocales
+    let vocales = 0;
+
+    for (let i = 0; i < cadena.length; i++) {
+        let letra = cadena.charAt(i).toLowerCase();
+
+        if (letra == "a" || letra == "e" || letra == "i" || letra == "o" || letra == "u") {
+            vocales++;
+        }
+    }
+
+    solu.innerHTML += "Cantidad de vocales: " + vocales;
 }
 
 /* 6. Escribe un programa en Javascript que codifique un programa que permita cargar una oración
@@ -82,7 +134,13 @@ está
 fría. */
 
 function ejercicio6() {
-    
+    let frase = prompt("Introduce una oración:");
+
+    let palabras = frase.split(" ");
+
+    for (let i = 0; i < palabras.length; i++) {
+        solu.textContent = palabras[i];
+    }
 }
 
 /* 7. Escribe un programa en Javascript que solicite una dirección de mail y compruebe que tiene
