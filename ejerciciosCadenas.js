@@ -134,7 +134,7 @@ está
 fría. */
 
 function ejercicio6() {
-    let frase = prompt("Introduce una oración:");
+    let frase = prompt("Introduce una frase:");
 
     let palabras = frase.split(" ");
 
