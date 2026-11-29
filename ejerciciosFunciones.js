@@ -10,7 +10,52 @@ let solu = document.querySelector("#solucion")
     g) la cadena convertida a minúsculas */
 
 function ejercicio1() {
-    
+    let cadena = prompt("Introduce una cadena:");
+
+    // a) Mostrar cadena
+    function mostrarCadena(cadena) {
+        return cadena;
+    }
+
+    // b) Número de caracteres
+    function numeroCaracteres(cadena) {
+        return cadena.length;
+    }
+
+    // c) Primera letra
+    function primeraLetra(cadena) {
+        return cadena.charAt(0);
+    }
+
+    // d) Tres primeros caracteres
+    function tresPrimeros(cadena) {
+        return cadena.substring(0, 3);
+    }
+
+    // e) Comprobar si contiene hola
+    function contieneHola(cadena) {
+        return cadena.indexOf("hola") != -1;
+    }
+
+    // f) Convertir a mayúsculas
+    function mayusculas(cadena) {
+        return cadena.toUpperCase();
+    }
+
+    // g) Convertir a minúsculas
+    function minusculas(cadena) {
+        return cadena.toLowerCase();
+    }
+
+    // Mostrar resultados
+    solu.innerHTML =
+        "Cadena introducida: " + mostrarCadena(cadena) + "<br>" +
+        "Número de caracteres: " + numeroCaracteres(cadena) + "<br>" +
+        "Primera letra: " + primeraLetra(cadena) + "<br>" +
+        "Tres primeros caracteres: " + tresPrimeros(cadena) + "<br>" +
+        "Contiene hola: " + contieneHola(cadena) + "<br>" +
+        "Mayúsculas: " + mayusculas(cadena) + "<br>" +
+        "Minúsculas: " + minusculas(cadena);
 }
 
 /* 2. Escribe un programa en Javascript que solicite palabras por teclado hasta que se introduzca
@@ -18,14 +63,37 @@ la palabra Fin sin contemplar mayúsculas ni minúsculas(para salir se pueda tec
 y mostrar cuántos (el número) nombres se ingresaron. */
 
 function ejercicio2() {
-    
+    let solu = document.querySelector("#solucion");
+
+    let palabra;
+    let contador = 0;
+
+    do {
+        palabra = prompt("Introduce una palabra (FIN para terminar):");
+
+        if (palabra.toLowerCase() != "fin") {
+            contador++;
+        }
+
+    } while (palabra.toLowerCase() != "fin");
+
+    solu.innerHTML = "Número de palabras introducidas: " + contador;
 }
 
 /* 3. Solicita al usuario que introduzca un texto que contenga al menos la letra A en mayúsculas.
 Solicita el texto hasta que el usuario introduzca la cadena con al menos una letra A. */
 
 function ejercicio3() {
-    
+    let solu = document.querySelector("#solucion");
+
+    let texto;
+
+    do {
+        texto = prompt("Introduce un texto que contenga la letra A mayúscula:");
+
+    } while (!texto.includes("A"));
+
+    solu.innerHTML = "Texto introducido correctamente: " + texto;
 }
 
 /* 4. Escribe un programa en Javascript que solicite una frase y después una clave. El programa
@@ -33,7 +101,18 @@ buscará la clave en la frase. Si la frase contiene la clave, debe imprimir la p
 una leyenda que indique que no está. */
 
 function ejercicio4() {
-    
+    let solu = document.querySelector("#solucion");
+
+    let frase = prompt("Introduce una frase:");
+    let clave = prompt("Introduce la clave que quieres buscar:");
+
+    let posicion = frase.indexOf(clave);
+
+    if (posicion != -1) {
+        solu.innerHTML = "La clave se encuentra en la posición: " + posicion;
+    } else {
+        solu.innerHTML = "La clave no está en la frase.";
+    }
 }
 
 /* 5. Escribe un programa en Javascript que solicite una cadena por teclado y luego debe imprimir:

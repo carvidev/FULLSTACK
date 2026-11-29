@@ -147,7 +147,16 @@ function ejercicio6() {
 una arroba y después un punto. */
 
 function ejercicio7() {
+    let correo = prompt("Introduce una dirección de correo:");
 
+    let arroba = correo.indexOf("@");
+    let punto = correo.indexOf(".");
+
+    if (arroba != -1 && punto != -1) {
+        solu.textcontent = "El correo contiene una arroba y un punto.";
+    } else {
+        solu.textcontent = "El correo no es válido.";
+    }
 }
 
 /* 8. Escribe un programa en Javascript que solicite una palabra o texto por teclado y determinar
@@ -155,5 +164,17 @@ si es o no una palabra palíndromo. (Palabra que se lee de igual manera de adela
 que de atrás hacia delante) */
 
 function ejercicio8() {
-    
+    let palabra = prompt("Introduce una palabra:");
+
+    let inversa = "";
+
+    for (let i = palabra.length - 1; i >= 0; i--) {
+        inversa += palabra.charAt(i);
+    }
+
+    if (palabra == inversa) {
+        solu.textcontent = "Es palíndromo";
+    } else {
+        solu.textcontent = "No es palíndromo";
+    }
 }
