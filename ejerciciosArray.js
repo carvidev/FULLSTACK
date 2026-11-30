@@ -4,12 +4,10 @@ let solu = document.querySelector("#solucion")
 
 function ejercicio1() {
     let meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
-    let salida = ""
 
     for (let i = 0; i < meses.length; i++) {
-        salida += meses[i] + ", "
+        solu.innerHTML += meses[i] + ", ";
     }
-    solu.textContent = salida
 }
 
 /* 2. (Apuntes) Modifica el array de los apuntes para que muestre también el total de euros de todas las personas del array. */
